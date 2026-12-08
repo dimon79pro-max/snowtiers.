@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>SnowTiers — Minecraft PvP Tier List</title>
+<meta name="claude:search" content="SnowTiers is a Minecraft PvP tier list for Java and Bedrock. Browse overall rankings and tier columns per gamemode (Vanilla, Sword, Axe, Pot, NethOP, SMP, UHC, Mace), search players by nickname and open profiles. Similar to MCTiers and PvPTiers. Dark icy design; only the owner can edit.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#0b1220;--card:#131c2e;--card2:#1a2640;--tx:#e8f1ff;--mut:#8ea3c4;--ac:#5cc8ff;--bd:#25324d;
+--t1:#ffc83d;--t2:#b9c7e0;--t3:#d98b4a;--t4:#5fd39a;--t5:#7d8aa3}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef5ff;--card:#fff;--card2:#e3eefc;--tx:#12203a;--mut:#51668a;--ac:#0b86c9;--bd:#cfdcf0;--t1:#c98f00;--t2:#6a7a96;--t3:#b0631d;--t4:#1f9d62;--t5:#6b7790}}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.logo{font-size:24px;font-weight:800;letter-spacing:.5px}.logo b{color:var(--ac)}
+.sp{flex:1}
+.seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--mut);padding:8px 14px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--ac);color:#04121f}
+input,select{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font:inherit;max-width:100%}
+.search{width:100%;margin-bottom:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.tabs button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--mut);border-radius:999px;padding:7px 13px;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--card2);color:var(--ac);border-color:var(--ac)}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:6px;cursor:pointer}
+.row:hover{border-color:var(--ac)}
+.rk{width:30px;text-align:center;font-weight:800;color:var(--mut)}
+.rk.r1{color:var(--t1)}.rk.r2{color:var(--t2)}.rk.r3{color:var(--t3)}
+.av{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-weight:800;color:#04121f;flex:none}
+.nm{font-weight:700}.sub{font-size:12px;color:var(--mut)}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;justify-content:flex-end}
+.chip{font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;border:1px solid currentColor}
+.c1{color:var(--t1)}.c2{color:var(--t2)}.c3{color:var(--t3)}.c4{color:var(--t4)}.c5{color:var(--t5)}
+.pts{font-weight:800;color:var(--ac);min-width:52px;text-align:right}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(160px,1fr));gap:8px;overflow-x:auto}
+.col{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px;min-height:120px}
+.col h3{margin:0 0 8px;font-size:14px}
+.cp{display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px;cursor:pointer}
+.cp:hover{background:var(--card2)}
+.empty{color:var(--mut);padding:20px;text-align:center}
+.adm{background:var(--card2);border:1px dashed var(--ac);border-radius:12px;padding:10px;margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--ac);color:#04121f;border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer}
+.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.btn.d{background:#e5484d;color:#fff}
+.md{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:14px;z-index:20}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;width:100%;max-width:460px;max-height:88vh;overflow:auto}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.mt{display:flex;justify-content:space-between;align-items:center;background:var(--card2);border-radius:10px;padding:8px 10px;gap:6px}
+footer{color:var(--mut);font-size:12px;text-align:center;margin:20px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const MODES=[["vanilla","Vanilla"],["sword","Sword"],["axe","Axe"],["pot","Pot"],["nethop","NethOP"],["smp","SMP"],["uhc","UHC"],["mace","Mace"]];
+const TIERS=["HT1","LT1","HT2","LT2","HT3","LT3","HT4","LT4","HT5","LT5"];
+const PTS={HT1:60,LT1:45,HT2:30,LT2:20,HT3:10,LT3:6,HT4:4,LT4:3,HT5:2,LT5:1};
+const REG=["EU","NA","AS","SA","OC","AF"];
+const COLORS=["#5cc8ff","#7ee0c3","#ffc83d","#ff8fa3","#b79cff","#8ec5ff"];
+let data={players:[]},ME=null;
+let S={ed:"java",mode:"overall",q:"",owner:false,dirty:false,sel:null};
+const app=document.getElementById("app");
+const $=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const tc=t=>"c"+t[2];
+const pts=p=>Object.values(p.t[S.ed]||{}).reduce((a,t)=>a+PTS[t],0);
+const col=n=>COLORS[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
+function avatar(n){const a=$("div","av",n[0].toUpperCase());a.style.background=col(n);return a}
+function list(){
+  const q=S.q.trim().toLowerCase();
+  let L=data.players.filter(p=>(S.mode==="overall"?pts(p)>0:(p.t[S.ed]||{})[S.mode]));
+  if(q)L=L.filter(p=>p.n.toLowerCase().includes(q));
+  return L;
+}
+function render(){
+  app.innerHTML="";const w=$("div","wrap");app.append(w);
+  const h=$("header");h.append(Object.assign($("div","logo"),{innerHTML:"Snow<b>Tiers</b>"}));h.append($("div","sp"));
+  const seg=$("div","seg");
+  [["java","Java"],["bedrock","Bedrock"]].forEach(([k,l])=>{const b=$("button",S.ed===k?"on":"",l);b.onclick=()=>{S.ed=k;render()};seg.append(b)});
+  const rq=$("button","btn g","Заявка на тест");rq.onclick=openReq;const lg=ME?$("button","btn g",ME.name+" • вийти"):$("button","btn","Увійти через Discord");lg.onclick=()=>{location.href=ME?"/auth/logout":"/auth/login"};h.append(seg,rq,lg);w.append(h);
+  if(S.owner){const a=$("div","adm");a.append($("span",null,"Режим адміна"));
+    const add=$("button","btn","+ Гравець");add.onclick=()=>openP(null);a.append(add);
+    const ib=$("button","btn g","Заявки");ib.onclick=openInbox;a.append(ib);w.append(a)}
+  const q=$("input","search");q.type="search";q.placeholder="Пошук гравця за ніком…";q.value=S.q;
+  q.oninput=()=>{S.q=q.value;body()};w.append(q);
+  const tabs=$("div","tabs");
+  [["overall","Загальний"],...MODES].forEach(([k,l])=>{const b=$("button",S.mode===k?"on":"",l);b.onclick=()=>{S.mode=k;render()};tabs.append(b)});
+  w.append(tabs);
+  const bd=$("div");bd.id="body";w.append(bd);
+  w.append($("footer",null,"© SnowTiers • не пов’язано з Mojang"));
+  body();
+}
+function body(){
+  const bd=document.getElementById("body");bd.innerHTML="";const L=list();
+  if(!L.length){bd.append($("div","empty","Гравців не знайдено"));return}
+  if(S.mode==="overall"){
+    L.sort((a,b)=>pts(b)-pts(a)).forEach((p,i)=>{
+      const r=$("div","row");const k=$("div","rk"+(i<3?" r"+(i+1):""),i+1);r.append(k,avatar(p.n));
+      const m=$("div");m.append($("div","nm",p.n),$("div","sub",p.r||"—"));r.append(m);
+      const ch=$("div","chips");
+      Object.entries(p.t[S.ed]||{}).forEach(([mo,t])=>ch.append($("span","chip "+tc(t),MODES.find(x=>x[0]===mo)[1][0]+" "+t)));
+      r.append(ch,$("div","pts",pts(p)));r.onclick=()=>openP(p);bd.append(r)});
+  }else{
+    const cols=$("div","cols");
+    for(let n=1;n<=5;n++){
+      const c=$("div","col");c.append($("h3","c"+n,"Tier "+n));
+      L.filter(p=>p.t[S.ed][S.mode][2]==n).sort((a,b)=>TIERS.indexOf(p_t(a))-TIERS.indexOf(p_t(b))).forEach(p=>{
+        const e=$("div","cp");e.append(avatar(p.n),$("div","nm",p.n),Object.assign($("span","chip "+tc(p_t(p)),p_t(p)),{style:"margin-left:auto"}));
+        e.onclick=()=>openP(p);c.append(e)});
+      cols.append(c)}
+    bd.append(cols);
+  }
+}
+function p_t(p){return p.t[S.ed][S.mode]}
+function openP(p){
+  const isNew=!p;const d=p?p:{n:"",r:"EU",t:{java:{},bedrock:{}}};
+  d.t.java=d.t.java||{};d.t.bedrock=d.t.bedrock||{};
+  const m=$("div","md");const bx=$("div","box");m.append(bx);
+  m.onclick=e=>{if(e.target===m)m.remove()};
+  const top=$("div");top.style.cssText="display:flex;gap:10px;align-items:center";
+  const ntxt=$("div");ntxt.append($("div","nm",isNew?"Новий гравець":d.n),$("div","sub",(S.ed==="java"?"Java":"Bedrock")+" • "+(d.r||"—")+" • "+pts(d)+" очок"));
+  top.append(avatar(d.n||"?"),ntxt);bx.append(top);
+  const g=$("div","g2");const sel={};
+  MODES.forEach(([k,l])=>{
+    const t=(d.t[S.ed]||{})[k];const c=$("div","mt");c.append($("span",null,l));
+    if(S.owner){const s=$("select");s.append(new Option("—",""));TIERS.forEach(x=>s.append(new Option(x,x)));s.value=t||"";sel[k]=s;c.append(s)}
+    else c.append($("span","chip "+(t?tc(t):"c5"),t||"—"));
+    g.append(c)});
+  bx.append(g);
+  if(S.owner){
+    const nm=$("input");nm.placeholder="Нік";nm.value=d.n;nm.style.width="62%";
+    const rg=$("select");REG.forEach(x=>rg.append(new Option(x,x)));rg.value=d.r||"EU";
+    const rw=$("div");rw.style.cssText="display:flex;gap:8px;margin-bottom:10px";rw.append(nm,rg);const dc=$("input");dc.placeholder="Discord ID гравця (для ролей)";dc.value=d.discordId||"";dc.style.cssText="width:100%;margin-bottom:10px";bx.prepend(dc);bx.prepend(rw);
+    const bt=$("div");bt.style.cssText="display:flex;gap:8px";
+    const ok=$("button","btn","Готово");ok.onclick=async()=>{
+      const n=nm.value.trim();if(!n)return;d.n=n;d.r=rg.value;d.discordId=dc.value.trim();
+      d.t[S.ed]={};MODES.forEach(([k])=>{if(sel[k].value)d.t[S.ed][k]=sel[k].value});
+      try{await api("POST","/api/players",d);m.remove();await load()}catch(e){alert("Помилка збереження (нік 3–16 символів: літери, цифри, _)")}};
+    bt.append(ok);
+    if(!isNew){const del=$("button","btn d","Видалити");del.onclick=async()=>{await api("DELETE","/api/players/"+encodeURIComponent(p.n));m.remove();await load()};bt.append(del)}
+    bx.append(bt);
+  }
+  const cl=$("button","btn g","Закрити");cl.style.marginTop="10px";cl.onclick=()=>m.remove();bx.append(cl);
+  app.append(m);
+}
+async function api(m,u,b){const r=await fetch(u,{method:m,headers:{"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined});if(!r.ok)throw new Error(r.status);return r.json()}
+async function load(){data.players=await api("GET","/api/players");render()}
+function modal(){const m=$("div","md");const bx=$("div","box");m.append(bx);m.onclick=e=>{if(e.target===m)m.remove()};app.append(m);return [m,bx]}
+function openReq(){
+  const [m,bx]=modal();bx.append($("div","nm","Заявка на тест тіру"));
+  const f=$("div");f.style.cssText="display:grid;gap:8px;margin:10px 0";
+  const n=$("input");n.placeholder="Нік у Minecraft";n.maxLength=16;
+  const ed=$("select");ed.append(new Option("Java","java"),new Option("Bedrock","bedrock"));
+  const mo=$("select");MODES.forEach(([k,l])=>mo.append(new Option(l,k)));
+  const c=$("input");c.placeholder="Discord / контакт";c.maxLength=60;
+  const st=$("div","sub");
+  f.append(n,ed,mo,c);bx.append(f,st);
+  const ok=$("button","btn","Надіслати");
+  ok.onclick=async()=>{
+    const nick=n.value.trim();if(!nick){st.textContent="Введи нік";return}
+    if(!ME){location.href="/auth/login";return}
+    try{await api("POST","/api/requests",{n:nick,ed:ed.value,mo:mo.value,c:c.value.trim()});st.textContent="Заявку надіслано ✓";ok.disabled=true}
+    catch(e){st.textContent="Не вдалося надіслати"}
+  };
+  const cl=$("button","btn g","Закрити");cl.onclick=()=>m.remove();
+  const r=$("div");r.style.cssText="display:flex;gap:8px";r.append(ok,cl);bx.append(r);
+}
+async function openInbox(){
+  const [m,bx]=modal();bx.append($("div","nm","Заявки на тест"));
+  const box=$("div");box.style.marginTop="10px";bx.append(box);
+  const cl=$("button","btn g","Закрити");cl.style.marginTop="10px";cl.onclick=()=>m.remove();bx.append(cl);
+  try{
+    const L=(await api("GET","/api/requests")).sort((a,b)=>b.ts-a.ts);
+    if(!L.length)box.append($("div","empty","Заявок поки немає"));
+    L.forEach(x=>{
+      const r=$("div","mt");r.style.marginBottom="6px";
+      const t=$("div");t.append($("div","nm",x.n),$("div","sub",(x.ed==="java"?"Java":"Bedrock")+" • "+x.mo+" • "+(x.c||"—")));
+      const d=$("button","btn d","✕");
+      d.onclick=async()=>{try{await api("DELETE","/api/requests/"+x.id);r.remove()}catch(e){}};
+      r.append(t,d);box.append(r)});
+  }catch(e){box.append($("div","empty","Не вдалося завантажити"))}
+}
+render();
+(async()=>{try{ME=(await api("GET","/api/me")).user}catch(e){}S.owner=!!(ME&&ME.admin);try{await load()}catch(e){render()}})();
+</script>
+</body>
+</html>
